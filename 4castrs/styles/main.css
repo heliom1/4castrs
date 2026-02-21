@@ -1,0 +1,1481 @@
+/* Main CSS for CLIMATE GUARDIANS */
+
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: white;
+    overflow-x: hidden;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0b0f2a 0%, #1a1f3a 50%, #0b0f2a 100%);
+}
+
+/* Space Background */
+.space-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(ellipse at top, #0d0f2e, #030514);
+    z-index: -2;
+}
+
+/* Stars Animation */
+.stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.star {
+    position: absolute;
+    background-color: white;
+    border-radius: 50%;
+    animation: twinkle 4s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.2; }
+    50% { opacity: 1; }
+}
+
+/* Earth Animation */
+.earth-container {
+    position: fixed;
+    top: 50%;
+    right: -100px;
+    transform: translateY(-50%);
+    width: 500px;
+    height: 500px;
+    z-index: -1;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.earth {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    animation: rotate 120s linear infinite;
+}
+
+.earth-base {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #2a6f97, #1e3d5e);
+    box-shadow: inset -20px -20px 50px rgba(0,0,0,0.8), 0 0 20px rgba(0,150,255,0.3);
+}
+
+.earth-lights {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 70% 40%, rgba(255,255,200,0.1) 0%, transparent 50%);
+}
+
+.earth-clouds {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 60%, rgba(255,255,255,0.1) 0%, transparent 40%);
+}
+
+.earth-atmosphere {
+    position: absolute;
+    width: 110%;
+    height: 110%;
+    top: -5%;
+    left: -5%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(100,200,255,0.2), transparent 70%);
+    filter: blur(10px);
+}
+
+.earth-highlight {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 25% 25%, rgba(255,255,255,0.3) 0%, transparent 30%);
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Content Wrapper */
+.content-wrapper {
+    position: relative;
+    z-index: 10;
+    min-height: 100vh;
+    backdrop-filter: blur(5px);
+}
+
+/* Header */
+.nasa-header {
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nasa-logo {
+    height: 50px;
+    width: auto;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.nasa-header h1 {
+    color: white;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.nasa-header p {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Hero Section */
+.hero-section {
+    padding: 60px 20px;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(5px);
+    margin-bottom: 40px;
+    border-radius: 0 0 50px 50px;
+}
+
+.hero-section h1 {
+    text-shadow: 0 0 20px rgba(0, 150, 255, 0.5);
+    animation: fadeInUp 1s ease;
+}
+
+.hero-section .lead {
+    font-size: 1.3rem;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Cards */
+.card {
+    background: rgba(20, 30, 50, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 30px rgba(0, 0, 0, 0.3);
+}
+
+.card-header {
+    background: rgba(0, 0, 0, 0.4);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    font-weight: 600;
+    padding: 15px 20px;
+}
+
+.card-body {
+    padding: 20px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Forms */
+.form-label {
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.form-control, .form-select {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    border-radius: 10px;
+    padding: 12px 15px;
+}
+
+.form-control:focus, .form-select:focus {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(0, 150, 255, 0.5);
+    color: white;
+    box-shadow: 0 0 15px rgba(0, 150, 255, 0.3);
+}
+
+.form-control::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.input-group .btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.input-group .btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Form Check */
+.form-check {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 12px 15px 12px 40px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.2s ease;
+}
+
+.form-check:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(0, 150, 255, 0.3);
+}
+
+.form-check-input {
+    cursor: pointer;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.form-check-input:checked {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+}
+
+.form-check-label {
+    color: white;
+    cursor: pointer;
+    width: 100%;
+}
+
+.weather-icon {
+    margin-right: 5px;
+    font-size: 1.2rem;
+}
+
+/* Custom dropdown styling */
+.custom-dropdown {
+    position: relative;
+    width: 100%;
+}
+
+.custom-dropdown-select {
+    width: 100%;
+    padding: 12px 15px;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #fff;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 16px 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.custom-dropdown-select:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.custom-dropdown-select:focus {
+    outline: none;
+    border-color: rgba(0, 150, 255, 0.5);
+    box-shadow: 0 0 15px rgba(0, 150, 255, 0.3);
+}
+
+.custom-dropdown-options {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: #1a1f3a;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    margin-top: 4px;
+    max-height: 250px;
+    overflow-y: auto;
+    z-index: 10000;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+}
+
+.custom-dropdown-options.show {
+    display: block;
+    animation: fadeInDown 0.2s ease;
+}
+
+.custom-dropdown-option {
+    padding: 12px 15px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 1rem;
+}
+
+.custom-dropdown-option:last-child {
+    border-bottom: none;
+}
+
+.custom-dropdown-option:hover {
+    background-color: rgba(0, 150, 255, 0.3);
+    padding-left: 20px;
+}
+
+.custom-dropdown-option.selected {
+    background-color: rgba(0, 150, 255, 0.2);
+    border-left: 4px solid #0d6efd;
+    font-weight: 500;
+}
+
+/* Custom dropdown scrollbar */
+.custom-dropdown-options::-webkit-scrollbar {
+    width: 8px;
+}
+
+.custom-dropdown-options::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+}
+
+.custom-dropdown-options::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+}
+
+.custom-dropdown-options::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Buttons */
+.btn-nasa {
+    background: linear-gradient(135deg, #0d6efd, #0b5ed7);
+    border: none;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-nasa:hover {
+    background: linear-gradient(135deg, #0b5ed7, #0a58ca);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.btn-nasa:active {
+    transform: translateY(0);
+}
+
+.btn-light {
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    color: #0b0f2a;
+    font-weight: 600;
+}
+
+.btn-light:hover {
+    background: white;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Map */
+#map {
+    height: 400px;
+    width: 100%;
+    border-radius: 10px;
+    z-index: 1;
+}
+
+.leaflet-container {
+    background: #1a1f3a;
+}
+
+.leaflet-control-attribution {
+    background: rgba(0, 0, 0, 0.7);
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 10px;
+}
+
+.leaflet-control-attribution a {
+    color: #4dabf7;
+}
+
+/* Loading Indicator */
+.loading {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 9999;
+}
+
+.loading .spinner-border {
+    width: 4rem;
+    height: 4rem;
+    color: #0d6efd;
+}
+
+.loading p {
+    color: white;
+    font-size: 1.2rem;
+    margin-top: 20px;
+}
+
+/* Weather Display Cards */
+#weather-display {
+    margin-top: 20px;
+    margin-bottom: 30px;
+}
+
+#weather-display .card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    height: 100%;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#weather-display .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+}
+
+#weather-display .card-header {
+    background: rgba(0, 0, 0, 0.3);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    font-weight: 600;
+    padding: 15px 20px;
+}
+
+#current-weather-card .card-header {
+    border-left: 4px solid #4CAF50;
+}
+
+#target-weather-card .card-header {
+    border-left: 4px solid #2196F3;
+}
+
+/* Current Conditions Card (Sidebar) */
+.current-conditions-card {
+    text-align: center;
+}
+
+.weather-condition-icon {
+    margin: 10px 0;
+}
+
+.weather-condition-icon img {
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+}
+
+.temperature-display {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: white;
+    text-shadow: 0 0 20px rgba(0, 150, 255, 0.5);
+}
+
+.condition-description {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin: 10px 0;
+    text-transform: capitalize;
+}
+
+.data-source-badge {
+    font-size: 0.8rem;
+    padding: 4px 12px;
+    border-radius: 20px;
+    display: inline-block;
+    margin: 10px 0;
+    font-weight: 500;
+}
+
+.data-source-badge.live {
+    background: rgba(76, 175, 80, 0.2);
+    color: #4CAF50;
+    border: 1px solid rgba(76, 175, 80, 0.3);
+}
+
+.data-source-badge.fallback {
+    background: rgba(255, 193, 7, 0.2);
+    color: #ffc107;
+    border: 1px solid rgba(255, 193, 7, 0.3);
+}
+
+.additional-info {
+    text-align: left;
+    margin-top: 20px;
+    padding: 0 10px;
+}
+
+.condition-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.95rem;
+}
+
+.condition-item:last-child {
+    border-bottom: none;
+}
+
+.condition-item span:first-child {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.condition-item span:last-child {
+    color: white;
+    font-weight: 500;
+}
+
+/* Probability Results */
+.probability-value {
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1;
+    margin: 10px 0;
+}
+
+.probability-indicator {
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.probability-bar {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 1s ease;
+}
+
+.parameter-description {
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+/* Activity Recommendation */
+.recommendation-card {
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.recommendation-card.success {
+    background: rgba(40, 167, 69, 0.15);
+    border-left: 4px solid #28a745;
+}
+
+.recommendation-card.warning {
+    background: rgba(255, 193, 7, 0.15);
+    border-left: 4px solid #ffc107;
+}
+
+.recommendation-card.danger {
+    background: rgba(220, 53, 69, 0.15);
+    border-left: 4px solid #dc3545;
+}
+
+.recommendation-card.info {
+    background: rgba(23, 162, 184, 0.15);
+    border-left: 4px solid #17a2b8;
+}
+
+/* Hourly Forecast Scroll */
+.hourly-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.3) rgba(255, 255, 255, 0.1);
+}
+
+.hourly-scroll::-webkit-scrollbar {
+    height: 6px;
+}
+
+.hourly-scroll::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+.hourly-scroll::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+}
+
+.hourly-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.hourly-card {
+    min-width: 80px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    transition: transform 0.2s ease;
+}
+
+.hourly-card:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* Historical Trends Chart */
+#historical-chart-container {
+    margin-top: 30px;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 15px;
+}
+
+.chart-container {
+    position: relative;
+    height: 300px;
+    width: 100%;
+}
+
+/* Historical Trends Cards */
+.trend-card {
+    transition: transform 0.3s ease;
+}
+
+.trend-card:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Alerts */
+.alert {
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    border-radius: 10px;
+}
+
+.alert-success {
+    background: rgba(40, 167, 69, 0.2);
+    border-color: rgba(40, 167, 69, 0.3);
+}
+
+.alert-warning {
+    background: rgba(255, 193, 7, 0.2);
+    border-color: rgba(255, 193, 7, 0.3);
+}
+
+.alert-danger {
+    background: rgba(220, 53, 69, 0.2);
+    border-color: rgba(220, 53, 69, 0.3);
+}
+
+.alert-info {
+    background: rgba(23, 162, 184, 0.2);
+    border-color: rgba(23, 162, 184, 0.3);
+}
+
+.alert-primary {
+    background: rgba(13, 110, 253, 0.2);
+    border-color: rgba(13, 110, 253, 0.3);
+}
+
+/* List Group */
+.list-group-item {
+    background: transparent;
+    color: white;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.list-group-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* Text Utilities */
+.text-nasa {
+    color: #0d6efd !important;
+}
+
+.text-muted {
+    color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.text-info {
+    color: #4dabf7 !important;
+}
+
+.text-success {
+    color: #4CAF50 !important;
+}
+
+.text-warning {
+    color: #ffc107 !important;
+}
+
+.text-danger {
+    color: #dc3545 !important;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.5s ease forwards;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .earth-container {
+        width: 300px;
+        height: 300px;
+        right: -50px;
+    }
+    
+    .hero-section {
+        padding: 40px 15px;
+    }
+    
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+    
+    .hero-section .lead {
+        font-size: 1.1rem;
+    }
+    
+    #weather-display .col-md-6 {
+        margin-bottom: 20px;
+    }
+    
+    .temperature-display {
+        font-size: 2rem;
+    }
+    
+    .probability-value {
+        font-size: 1.8rem;
+    }
+    
+    .custom-dropdown-options {
+        max-height: 200px;
+    }
+}
+
+@media (max-width: 576px) {
+    .nasa-header h1 {
+        font-size: 1.2rem;
+    }
+    
+    .nasa-header p {
+        font-size: 0.8rem;
+    }
+    
+    .nasa-logo {
+        height: 40px;
+    }
+    
+    .btn-nasa {
+        width: 100%;
+    }
+    
+    .form-check {
+        padding: 8px 10px 8px 35px;
+    }
+    
+    .form-check-label {
+        font-size: 0.9rem;
+    }
+    
+    .earth-container {
+        display: none;
+    }
+    
+    .custom-dropdown-option {
+        padding: 10px 12px;
+        font-size: 0.95rem;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .space-background, .stars, .earth-container, .btn, .loading {
+        display: none !important;
+    }
+    
+    body {
+        background: white;
+        color: black;
+    }
+    
+    .card {
+        background: white;
+        border: 1px solid #ddd;
+        color: black;
+    }
+    
+    .card-header {
+        background: #f8f9fa;
+        color: black;
+    }
+}
+
+/* Utility Classes */
+.mt-4 {
+    margin-top: 1.5rem;
+}
+
+.mb-4 {
+    margin-bottom: 1.5rem;
+}
+
+.w-100 {
+    width: 100%;
+}
+
+.h-100 {
+    height: 100%;
+}
+
+/* Position fixes */
+.position-fixed {
+    position: fixed;
+}
+
+.position-relative {
+    position: relative;
+}
+
+.position-absolute {
+    position: absolute;
+}
+
+/* Z-index layers */
+.z-index-1 { z-index: 1; }
+.z-index-10 { z-index: 10; }
+.z-index-100 { z-index: 100; }
+.z-index-1000 { z-index: 1000; }
+.z-index-10000 { z-index: 10000; }
+
+/* Backdrop filters */
+.backdrop-blur {
+    backdrop-filter: blur(10px);
+}
+
+.backdrop-blur-sm {
+    backdrop-filter: blur(5px);
+}
+
+.backdrop-blur-lg {
+    backdrop-filter: blur(20px);
+}
+
+/* Transitions */
+.transition-all {
+    transition: all 0.3s ease;
+}
+
+.transition-transform {
+    transition: transform 0.3s ease;
+}
+
+/* Cursors */
+.cursor-pointer {
+    cursor: pointer;
+}
+
+.cursor-default {
+    cursor: default;
+}
+
+/* Overflow controls */
+.overflow-auto {
+    overflow: auto;
+}
+
+.overflow-hidden {
+    overflow: hidden;
+}
+
+.overflow-x-auto {
+    overflow-x: auto;
+}
+
+.overflow-y-auto {
+    overflow-y: auto;
+}
+
+/* Flex utilities */
+.d-flex {
+    display: flex;
+}
+
+.flex-column {
+    flex-direction: column;
+}
+
+.justify-content-center {
+    justify-content: center;
+}
+
+.align-items-center {
+    align-items: center;
+}
+
+.flex-wrap {
+    flex-wrap: wrap;
+}
+
+.gap-2 { gap: 0.5rem; }
+.gap-3 { gap: 1rem; }
+.gap-4 { gap: 1.5rem; }
+
+/* Custom dropdown styling - Add this at the end of your main.css */
+.custom-dropdown {
+    position: relative;
+    width: 100%;
+}
+
+.custom-dropdown-select {
+    width: 100%;
+    padding: 0.375rem 2.25rem 0.375rem 0.75rem;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #fff;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 0.375rem;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 16px 12px;
+    cursor: pointer;
+}
+
+.custom-dropdown-select:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.custom-dropdown-select:focus {
+    outline: none;
+    border-color: rgba(0, 150, 255, 0.5);
+    box-shadow: 0 0 15px rgba(0, 150, 255, 0.3);
+}
+
+.custom-dropdown-options {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: #1a1f3a;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 0.375rem;
+    margin-top: 4px;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 10000;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.custom-dropdown-options.show {
+    display: block;
+}
+
+.custom-dropdown-option {
+    padding: 10px 15px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.custom-dropdown-option:last-child {
+    border-bottom: none;
+}
+
+.custom-dropdown-option:hover {
+    background-color: rgba(0, 150, 255, 0.3);
+}
+
+.custom-dropdown-option.selected {
+    background-color: rgba(0, 150, 255, 0.2);
+    border-left: 3px solid #0d6efd;
+}
+
+/* Fix for star animation */
+@keyframes twinkle {
+    0%, 100% { opacity: 0.2; }
+    50% { opacity: 1; }
+}
+
+/* Tab navigation styling */
+.nav-tabs {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 1rem;
+}
+
+.nav-tabs .nav-link {
+    color: rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    margin-right: 5px;
+    padding: 8px 16px;
+    border-radius: 8px 8px 0 0;
+    transition: all 0.2s ease;
+    font-size: 0.9rem;
+}
+
+.nav-tabs .nav-link:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.nav-tabs .nav-link.active {
+    color: white;
+    background: rgba(0, 150, 255, 0.3);
+    border-color: rgba(0, 150, 255, 0.5);
+    font-weight: 500;
+}
+
+.nav-tabs .nav-link i {
+    margin-right: 5px;
+}
+
+/* Tab content */
+.tab-content {
+    padding: 15px 0;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+}
+
+/* Hourly forecast cards */
+.hourly-card {
+    min-width: 120px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 12px !important;
+    transition: all 0.2s ease;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    cursor: pointer;
+}
+
+.hourly-card:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.15) !important;
+    border-color: rgba(0, 150, 255, 0.3);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.hourly-card .fw-bold.fs-6 {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.95rem;
+    margin-bottom: 5px;
+}
+
+.hourly-card .fw-bold.fs-5 {
+    color: white;
+    font-size: 1.2rem;
+    margin: 5px 0;
+}
+
+.hourly-card .small {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.75rem;
+    line-height: 1.4;
+}
+
+.hourly-card .text-primary {
+    color: #4dabf7 !important;
+    font-weight: 500;
+}
+
+.hourly-card img {
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.2));
+}
+
+/* Hourly scroll container */
+.hourly-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.3) rgba(255, 255, 255, 0.1);
+    padding: 5px 0 15px 0;
+}
+
+.hourly-scroll::-webkit-scrollbar {
+    height: 8px;
+}
+
+.hourly-scroll::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+.hourly-scroll::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+}
+
+.hourly-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Summary cards */
+.summary-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 15px !important;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.2s ease;
+}
+
+.summary-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(0, 150, 255, 0.2);
+}
+
+.summary-card .small {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 5px;
+}
+
+.summary-card .fs-4 {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+/* Trend cards */
+.trend-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.2s ease;
+    height: 100%;
+}
+
+.trend-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(0, 150, 255, 0.2);
+}
+
+.trend-card h6 {
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.trend-card h6 i {
+    margin-right: 8px;
+}
+
+.trend-data {
+    font-size: 0.95rem;
+}
+
+.trend-data .d-flex {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 8px 0;
+}
+
+.trend-data .d-flex:last-child {
+    border-bottom: none;
+}
+
+/* Probability results container */
+.probability-results-container {
+    min-height: 200px;
+}
+
+/* Data source badge enhancement */
+.data-source-badge {
+    font-size: 0.8rem;
+    padding: 4px 12px;
+    border-radius: 20px;
+    display: inline-block;
+    margin: 10px 0;
+    font-weight: 500;
+}
+
+.data-source-badge.live {
+    background: rgba(76, 175, 80, 0.2);
+    color: #4CAF50;
+    border: 1px solid rgba(76, 175, 80, 0.3);
+}
+
+.data-source-badge.fallback {
+    background: rgba(255, 193, 7, 0.2);
+    color: #ffc107;
+    border: 1px solid rgba(255, 193, 7, 0.3);
+}
+
+/* Alert enhancements */
+.alert {
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    border-radius: 10px;
+}
+
+.alert i {
+    margin-right: 8px;
+}
+
+/* Responsive fixes */
+@media (max-width: 768px) {
+    .nav-tabs .nav-link {
+        padding: 6px 10px;
+        font-size: 0.8rem;
+    }
+    
+    .hourly-card {
+        min-width: 100px;
+        padding: 8px !important;
+    }
+    
+    .hourly-card .fw-bold.fs-5 {
+        font-size: 1rem;
+    }
+    
+    .summary-card {
+        padding: 10px !important;
+    }
+    
+    .summary-card .fs-4 {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .nav-tabs {
+        flex-wrap: wrap;
+    }
+    
+    .nav-tabs .nav-link {
+        margin-bottom: 5px;
+        border-radius: 8px;
+    }
+    
+    .hourly-card {
+        min-width: 90px;
+    }
+}
+
+/* Animation for new content */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.hourly-card {
+    animation: slideIn 0.3s ease forwards;
+}
+
+/* Bootstrap tab integration */
+.tab-pane {
+    transition: opacity 0.2s ease;
+}
+
+/* Custom dropdown styles (if not already present) */
+.custom-dropdown {
+    position: relative;
+    width: 100%;
+}
+
+.custom-dropdown-select {
+    width: 100%;
+    padding: 12px 15px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.custom-dropdown-select::after {
+    content: "▼";
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.custom-dropdown-options {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #1a1f3a;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    margin-top: 5px;
+    max-height: 250px;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+.custom-dropdown-options.show {
+    display: block;
+}
+
+.custom-dropdown-option {
+    padding: 10px 15px;
+    color: white;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.custom-dropdown-option:hover {
+    background: rgba(0, 150, 255, 0.3);
+}
+
+.custom-dropdown-option.selected {
+    background: rgba(0, 150, 255, 0.2);
+    border-left: 3px solid #0d6efd;
+}
+/* Video Background Styles */
+.video-background-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    overflow: hidden;
+}
+
+.video-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.video-bg iframe {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100vw;
+    height: 56.25vw; /* 16:9 aspect ratio */
+    min-height: 100vh;
+    min-width: 177.78vh;
+    transform: translate(-50%, -50%);
+    border: none;
+    pointer-events: none; /* Prevents iframe from capturing clicks */
+}
+
+.video-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.2) 100%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Hide old backgrounds */
+.space-background, .stars, .earth-container {
+    display: none;
+}
+/* Download button styling */
+.btn-success {
+    background: linear-gradient(135deg, #28a745, #218838);
+    border: none;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.btn-success:hover {
+    background: linear-gradient(135deg, #218838, #1e7e34);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+}
+
+.btn-success i {
+    margin-right: 5px;
+}

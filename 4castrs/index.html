@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>4cast</title>
+    <link rel="icon" type="image/x-icon" href="favigon 1.png" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css"
+    />
+    <link rel="stylesheet" href="styles/main.css" />
+    <!-- Add jsPDF and html2canvas for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <!-- Add Chart.js for graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <!-- Dynamic Weather Video Background - Using Vimeo iframes -->
+    <div class="video-background-container">
+        <div class="video-bg" id="video-bg">
+            <iframe 
+                id="vimeo-player"
+                src="https://player.vimeo.com/video/1166574085?background=1&autoplay=1&loop=1&muted=1&controls=0"
+                allow="autoplay; fullscreen"
+                allowfullscreen>
+            </iframe>
+        </div>
+        <div class="video-overlay"></div>
+    </div>
+    
+    <!-- Content -->
+    <div class="content-wrapper">
+      <!-- Header -->
+      <header class="nasa-header">
+        <div class="container">
+          <div
+            class="d-flex flex-column flex-md-row align-items-center justify-content-center justify-content-md-start text-center text-md-start"
+          >
+            <div class="d-flex align-items-center mb-2 mb-md-0">
+              <img src="logo.png" alt="NASA Logo" class="nasa-logo" />
+              <div class="ms-0 ms-md-3">
+                <h1 class="h4 mb-0">4cast</h1>
+                <p class="mb-0 small">
+                  Historical Weather Probability Dashboard
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Hero Section -->
+      <section class="hero-section">
+        <div class="container text-center">
+          <h1 class="display-5 display-md-4 display-lg-3 fw-bold mb-3 mb-md-4">
+            Plan Your Outdoor Activities with Confidence
+          </h1>
+          <p class="lead mb-3 mb-md-4">
+            Using NASA Earth observation data to determine the likelihood of
+            adverse weather conditions for your specific location and date
+          </p>
+          <a href="#query-section" class="btn btn-light btn-lg px-4"
+            >Get Started</a
+          >
+        </div>
+      </section>
+
+      <!-- Main Content -->
+      <main class="container my-4 my-md-5">
+        <!-- Query Section -->
+        <section id="query-section" class="mb-4 mb-md-5">
+          <div class="row g-3 g-md-4">
+            <div class="col-12 col-lg-8">
+              <div class="card">
+                <div class="card-header">
+                  <h2 class="h5 mb-0">Weather Probability Query</h2>
+                </div>
+                <div class="card-body">
+                  <form id="weather-query-form">
+                    <div class="row g-2 g-md-3 mb-3">
+                      <div class="col-12">
+                        <label for="location-input" class="form-label"
+                          >Location (Ex: Surat,Gujarat)</label
+                        >
+                        <div class="input-group">
+                          <input
+                            type="text"
+                            class="form-control"
+                            id="location-input"
+                            placeholder="Enter city, address, or coordinates"
+                            value="Valencia, Bukidnon, Philippines"
+                          />
+                          <button
+                            type="button"
+                            class="btn btn-outline-secondary"
+                            id="current-location-btn"
+                            title="Use current location"
+                          >
+                            <i class="bi bi-geo-alt"></i>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="row g-2 g-md-3 mb-3">
+                      <div class="col-12 col-md-6">
+                        <label for="date-input" class="form-label">Date</label>
+                        <input
+                          type="date"
+                          class="form-control"
+                          id="date-input"
+                        />
+                        <small class="form-text text-muted" id="date-help"></small>
+                      </div>
+                      <div class="col-12 col-md-6">
+                        <label for="time-input" class="form-label">Time (Hourly)</label>
+                        <select class="form-select" id="time-input">
+                            <option value="00">12:00 AM (Midnight)</option>
+                            <option value="01">1:00 AM</option>
+                            <option value="02">2:00 AM</option>
+                            <option value="03" selected>3:00 AM</option>
+                            <option value="04">4:00 AM</option>
+                            <option value="05">5:00 AM</option>
+                            <option value="06">6:00 AM</option>
+                            <option value="07">7:00 AM</option>
+                            <option value="08">8:00 AM</option>
+                            <option value="09">9:00 AM</option>
+                            <option value="10">10:00 AM</option>
+                            <option value="11">11:00 AM</option>
+                            <option value="12">12:00 PM (Noon)</option>
+                            <option value="13">1:00 PM</option>
+                            <option value="14">2:00 PM</option>
+                            <option value="15">3:00 PM</option>
+                            <option value="16">4:00 PM</option>
+                            <option value="17">5:00 PM</option>
+                            <option value="18">6:00 PM</option>
+                            <option value="19">7:00 PM</option>
+                            <option value="20">8:00 PM</option>
+                            <option value="21">9:00 PM</option>
+                            <option value="22">10:00 PM</option>
+                            <option value="23">11:00 PM</option>
+                        </select>
+                        <small class="form-text text-muted">OpenWeatherMap provides 3-hour intervals</small>
+                      </div>
+                    </div>
+
+                    <div class="mb-3">
+                      <label class="form-label"
+                        >Select Weather Conditions to Analyze</label
+                      >
+                      <div class="row g-2 g-sm-3">
+                        <div class="col-6 col-sm-4 col-md-3">
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              id="very-hot"
+                              checked
+                            />
+                            <label class="form-check-label" for="very-hot">
+                              <i class="bi bi-thermometer-sun weather-icon"></i>
+                              Very Hot
+                            </label>
+                          </div>
+                        </div>
+                        <div class="col-6 col-sm-4 col-md-3">
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              id="very-cold"
+                              checked
+                            />
+                            <label class="form-check-label" for="very-cold">
+                              <i
+                                class="bi bi-thermometer-snow weather-icon"
+                              ></i>
+                              Very Cold
+                            </label>
+                          </div>
+                        </div>
+                        <div class="col-6 col-sm-4 col-md-3">
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              id="very-windy"
+                              checked
+                            />
+                            <label class="form-check-label" for="very-windy">
+                              <i class="bi bi-wind weather-icon"></i> Very Windy
+                            </label>
+                          </div>
+                        </div>
+                        <div class="col-6 col-sm-4 col-md-3">
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              id="very-wet"
+                              checked
+                            />
+                            <label class="form-check-label" for="very-wet">
+                              <i
+                                class="bi bi-cloud-rain-heavy weather-icon"
+                              ></i>
+                              Very Wet
+                            </label>
+                          </div>
+                        </div>
+                        <div class="col-6 col-sm-4 col-md-3">
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              id="very-uncomfortable"
+                              checked
+                            />
+                            <label
+                              class="form-check-label"
+                              for="very-uncomfortable"
+                            >
+                              <i class="bi bi-emoji-dizzy weather-icon"></i>
+                              Very Uncomfortable
+                            </label>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="mb-3">
+                      <label for="activity-type" class="form-label">Activity Type (Optional)</label>
+                      <select class="form-select" id="activity-type">
+                        <option value="">Select an activity</option>
+                        <option value="hiking" selected>🏔️ Hiking</option>
+                        <option value="beach">🏖️ Beach Day</option>
+                        <option value="fishing">🎣 Fishing</option>
+                        <option value="picnic">🧺 Picnic</option>
+                        <option value="sightseeing">📸 Sightseeing</option>
+                        <option value="camping">⛺ Camping</option>
+                        <option value="sports">⚽ Outdoor Sports</option>
+                      </select>
+                    </div>
+
+                    <button
+                      type="submit"
+                      class="btn btn-nasa w-100 w-md-auto"
+                      id="submit-btn"
+                    >
+                      <span
+                        class="spinner-border spinner-border-sm d-none"
+                        id="submit-spinner"
+                      ></span>
+                      Get Weather Probability
+                    </button>
+                  </form>
+                </div>
+              </div>
+
+              <div class="card mt-3 mt-md-4">
+                <div class="card-header">
+                  <h2 class="h5 mb-0">Find From Map</h2>
+                </div>
+                <div class="card-body p-0">
+                  <div id="map" style="height: 400px;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-lg-4">
+              <div class="card">
+                <div class="card-header">
+                  <h2 class="h5 mb-0">How It Works</h2>
+                </div>
+                <div class="card-body">
+                  <ol class="list-group list-group-numbered">
+                    <li
+                      class="list-group-item border-0 px-0 py-2"
+                      style="background: transparent; color: white"
+                    >
+                      Select your desired location using the map or search
+                    </li>
+                    <li
+                      class="list-group-item border-0 px-0 py-2"
+                      style="background: transparent; color: white"
+                    >
+                      Choose the date for your planned activity
+                    </li>
+                    <li
+                      class="list-group-item border-0 px-0 py-2"
+                      style="background: transparent; color: white"
+                    >
+                      Select the specific time (3-hour intervals)
+                    </li>
+                    <li
+                      class="list-group-item border-0 px-0 py-2"
+                      style="background: transparent; color: white"
+                    >
+                      Choose which weather conditions concern you
+                    </li>
+                    <li
+                      class="list-group-item border-0 px-0 py-2"
+                      style="background: transparent; color: white"
+                    >
+                      Optionally specify your activity type for tailored advice
+                    </li>
+                    <li
+                      class="list-group-item border-0 px-0 py-2"
+                      style="background: transparent; color: white"
+                    >
+                      Get real-time forecast for your selected date and time
+                    </li>
+                  </ol>
+                </div>
+              </div>
+
+              <div class="card mt-3 mt-md-4">
+                <div class="card-header">
+                  <h2 class="h5 mb-0">Data Sources</h2>
+                </div>
+                <div class="card-body">
+                  <ul class="list-unstyled mb-0">
+                    <li class="mb-2">🌡️ Temperature: OpenWeatherMap</li>
+                    <li class="mb-2">💨 Wind: OpenWeatherMap</li>
+                    <li class="mb-2">🌧️ Precipitation: OpenWeatherMap</li>
+                    <li class="mb-2">☁️ Cloud Cover: OpenWeatherMap</li>
+                    <li class="mb-0">💧 Humidity: OpenWeatherMap</li>
+                    <li class="mt-3 mb-0">📜 Historical Trend: NASA Power</li>
+                    <li class="mt-3 mb-0">🌍 Geocoding: OpenStreetMap Nominatim</li>
+                    <li class="mt-3">
+                      <a
+                        href="https://openweathermap.org/api"
+                        target="_blank"
+                        class="text-decoration-none"
+                      >
+                        <i class="bi bi-box-arrow-up-right"></i> Learn more about OpenWeatherMap API
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="card mt-3 mt-md-4">
+                <div class="card-header">
+                  <h2 class="h5 mb-0">Current Conditions</h2>
+                </div>
+                <div class="card-body" id="current-conditions">
+                  <p class="text-muted text-center mb-0">
+                    Search for a location to see current conditions
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Loading Indicator -->
+        <div class="loading" id="loading-indicator" style="display: none;">
+          <div class="spinner-border text-nasa" role="status">
+            <span class="visually-hidden">Loading...</span>
+          </div>
+          <p class="mt-3 mb-0">
+            Analyzing weather data for your location...
+          </p>
+        </div>
+
+        <!-- Results Section -->
+        <section id="results-section" class="mb-4 mb-md-5" style="display: none;">
+          <div class="card">
+            <div class="card-header d-flex flex-column flex-md-row justify-content-between align-items-center">
+              <h2 class="h5 mb-2 mb-md-0">Weather Forecast Results</h2>
+              <!-- ADD THIS DOWNLOAD BUTTON -->
+              <div>
+                <span class="badge bg-primary me-2" id="data-source-badge"></span>
+                <button class="btn btn-sm btn-success" id="download-pdf-btn" onclick="window.app.downloadPDF()">
+                  <i class="bi bi-file-pdf"></i> Download PDF
+                </button>
+              </div>
+            </div>
+            <div class="card-body">
+              <!-- Location, Date and Time Info -->
+              <div class="row g-3 g-md-4 mb-4">
+                <div class="col-12">
+                  <h3 id="results-location" class="h4">Location:</h3>
+                  <p id="results-datetime" class="text-muted mb-2"></p>
+                  <div id="data-source" class="text-info small mb-0"></div>
+                </div>
+              </div>
+
+              <!-- Overall Risk Alert -->
+              <div id="overall-risk-alert" class="alert d-flex align-items-center mb-4" role="alert">
+                <div id="overall-risk" class="w-100"></div>
+              </div>
+
+              <!-- Selected Time Forecast Card -->
+              <div id="selected-time-forecast" class="mb-4">
+                <!-- Will show the forecast for selected time -->
+              </div>
+
+              <!-- Probability Results Container -->
+              <h5 class="mb-3"><i class="bi bi-graph-up"></i> Weather Probabilities</h5>
+              <div id="probability-results" class="row g-3 mb-4 probability-results-container">
+                <!-- Results will be populated here -->
+              </div>
+
+              <!-- Activity Recommendation -->
+              <div class="mt-4">
+                <h5 class="mb-3"><i class="bi bi-chat"></i> Activity Recommendation</h5>
+                <div id="activity-recommendation" class="p-3 rounded">
+                  <div class="text-center text-muted py-2">
+                    <i class="bi bi-info-circle"></i> Select an activity for personalized advice
+                  </div>
+                </div>
+              </div>
+
+              <!-- All Forecast Times Section -->
+              <div id="all-forecasts-container" class="mt-4">
+                <!-- All 3-hour forecasts will be shown here -->
+              </div>
+              
+              <!-- Forecast Graph Container -->
+              <div id="forecast-graph-container" class="mt-4">
+                <!-- Graph will be inserted here -->
+              </div>
+
+              <!-- Historical Trends Section -->
+              <div id="historical-trends-container" class="mt-4">
+                <!-- Historical trends will be inserted here -->
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="config/config.js"></script>
+    <script src="data/fallback-data.js"></script>
+    <script src="js/geocoding.js"></script>
+    <script src="js/weather.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
